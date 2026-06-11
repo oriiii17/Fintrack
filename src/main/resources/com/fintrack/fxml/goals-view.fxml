@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" styleClass="page-shell" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.GoalsController">
+    <children>
+        <Label styleClass="page-title" text="Target Finansial" />
+        <VBox spacing="14" styleClass="glass-card">
+            <children>
+                <Label styleClass="card-title" text="Tambah / Edit Target" />
+                <HBox spacing="12">
+                    <children>
+                        <TextField fx:id="titleField" promptText="Nama target, contoh: Dana Darurat" HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="savingCategoryComboBox" promptText="Kategori pemasukan" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox spacing="12">
+                    <children>
+                        <TextField fx:id="targetField" promptText="Target nominal" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="savedField" promptText="Nominal awal manual" HBox.hgrow="ALWAYS" />
+                        <DatePicker fx:id="targetDatePicker" promptText="Tanggal target" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox spacing="10">
+                    <children>
+                        <Button fx:id="saveButton" onAction="#saveGoal" styleClass="primary-button" text="Tambah Target" />
+                        <Button fx:id="deleteButton" disable="true" onAction="#deleteGoal" styleClass="danger-button" text="Hapus" />
+                        <Button onAction="#clearForm" styleClass="secondary-button" text="Bersihkan" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <FlowPane fx:id="goalsContainer" hgap="14" vgap="14" VBox.vgrow="ALWAYS" />
+    </children>
+</VBox>

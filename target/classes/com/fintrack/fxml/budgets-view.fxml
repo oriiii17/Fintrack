@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="18" styleClass="page-shell" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.BudgetsController">
+    <children>
+        <Label styleClass="page-title" text="Anggaran &amp; Kategori" />
+
+        <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="18" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="560" spacing="14" styleClass="glass-card" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="card-title" text="Manajemen Kategori" />
+
+                        <HBox spacing="10">
+                            <children>
+                                <TextField fx:id="categoryNameField" maxWidth="1.7976931348623157E308" promptText="Nama kategori" HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="categoryTypeComboBox" prefWidth="190" promptText="Jenis" />
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="saveCategoryButton" onAction="#saveCategory" styleClass="primary-button" text="Tambah Kategori" />
+                                <Button fx:id="deleteCategoryButton" disable="true" onAction="#deleteCategory" styleClass="danger-button" text="Hapus Kategori" />
+                                <Button onAction="#clearCategoryForm" styleClass="secondary-button" text="Bersihkan" />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="categoryTable" fixedCellSize="50" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="category-table" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="categoryNameColumn" prefWidth="300" text="Nama" />
+                                <TableColumn fx:id="categoryTypeColumn" prefWidth="220" text="Jenis" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="720" spacing="14" styleClass="glass-card" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="card-title" text="Manajemen Anggaran Bulanan" />
+
+                        <HBox spacing="10">
+                            <children>
+                                <ComboBox fx:id="budgetCategoryComboBox" maxWidth="1.7976931348623157E308" promptText="Kategori" HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="budgetMonthComboBox" maxWidth="1.7976931348623157E308" promptText="Bulan" HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="budgetYearField" maxWidth="1.7976931348623157E308" promptText="Tahun" HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="budgetLimitField" maxWidth="1.7976931348623157E308" promptText="Batas nominal" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="saveBudgetButton" onAction="#saveBudget" styleClass="primary-button" text="Tambah Anggaran" />
+                                <Button fx:id="deleteBudgetButton" disable="true" onAction="#deleteBudget" styleClass="danger-button" text="Hapus Anggaran" />
+                                <Button onAction="#clearBudgetForm" styleClass="secondary-button" text="Bersihkan" />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="budgetTable" fixedCellSize="50" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="budgetCategoryColumn" prefWidth="140" text="Kategori" />
+                                <TableColumn fx:id="budgetPeriodColumn" prefWidth="100" text="Periode" />
+                                <TableColumn fx:id="budgetLimitColumn" prefWidth="140" text="Batas" />
+                                <TableColumn fx:id="budgetUsedColumn" prefWidth="140" text="Terpakai" />
+                                <TableColumn fx:id="budgetStatusColumn" prefWidth="120" text="Status" />
+                            </columns>
+                        </TableView>
+
+                        <Label styleClass="card-title" text="Notifikasi Prioritas" />
+                        <VBox fx:id="notificationsContainer" spacing="10" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

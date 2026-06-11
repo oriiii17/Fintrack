@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane fx:id="rootPane" prefHeight="860" prefWidth="1360" styleClass="main-root" stylesheets="@../css/app.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.MainLayoutController">
+    <left>
+        <VBox prefWidth="290" spacing="14" styleClass="sidebar">
+            <padding><Insets bottom="22" left="22" right="20" top="24" /></padding>
+            <children>
+                <VBox spacing="4">
+                    <children>
+                        <Label styleClass="brand-title" text="FinTrack" />
+                        <Label styleClass="sidebar-subtitle" text="Finance Tracking" />
+                    </children>
+                </VBox>
+                <Button fx:id="dashboardButton" maxWidth="1.7976931348623157E308" onAction="#showDashboard" styleClass="nav-button" text="Dashboard" />
+                <Button fx:id="transactionsButton" maxWidth="1.7976931348623157E308" onAction="#showTransactions" styleClass="nav-button" text="Buku Kas" />
+                <Button fx:id="budgetsButton" maxWidth="1.7976931348623157E308" onAction="#showBudgets" styleClass="nav-button" text="Anggaran &amp; Kategori" />
+                <Button fx:id="goalsButton" maxWidth="1.7976931348623157E308" onAction="#showGoals" styleClass="nav-button" text="Target" />
+                <Button fx:id="insightsButton" maxWidth="1.7976931348623157E308" onAction="#showInsights" styleClass="nav-button" text="Insight" />
+                <Button fx:id="reportsButton" maxWidth="1.7976931348623157E308" onAction="#showReports" styleClass="nav-button" text="Laporan" />
+                <Button fx:id="settingsButton" maxWidth="1.7976931348623157E308" onAction="#showSettings" styleClass="nav-button" text="Pengaturan" />
+                <Region VBox.vgrow="ALWAYS" />
+                <HBox spacing="12" styleClass="profile-box">
+                    <children>
+                        <StackPane minWidth="50" minHeight="50" prefWidth="50" prefHeight="50" styleClass="profile-badge-wrapper">
+                            <children>
+                                <Label fx:id="profileInitialsLabel" styleClass="profile-badge" />
+                                <ImageView fx:id="profileImageView" fitWidth="50" fitHeight="50" preserveRatio="false" smooth="true" visible="false" managed="false" />
+                            </children>
+                        </StackPane>
+                        <VBox spacing="2">
+                            <children>
+                                <Label fx:id="profileNameLabel" styleClass="profile-name" />
+                                <Label styleClass="profile-subtitle" text="mode finansial tenang" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                <Button maxWidth="1.7976931348623157E308" onAction="#logout" styleClass="ghost-button" text="Keluar" />
+            </children>
+        </VBox>
+    </left>
+</BorderPane>

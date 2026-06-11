@@ -1,0 +1,1726 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-background-color: #f4f7ff;
+    -fx-text-fill: #182b5b;
+}
+
+/* =========================
+   BASE THEME
+========================= */
+
+.theme-light {
+    -fx-background-color: #f4f7ff;
+}
+
+.theme-aurora {
+    -fx-background-color: linear-gradient(to bottom right, #edf3ff, #f8e9ff);
+}
+
+.theme-dark {
+    -fx-background-color: #101827;
+}
+
+.main-root {
+    -fx-background-color: transparent;
+}
+
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.content-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.page-shell {
+    -fx-padding: 28 30 28 30;
+    -fx-background-color: transparent;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #214892, #3a70d5);
+    -fx-padding: 26;
+    -fx-border-color: rgba(255,255,255,0.10);
+    -fx-border-width: 0 1 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(18,35,68,0.22), 24, 0.24, 4, 0);
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 34px;
+    -fx-font-weight: 900;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.78);
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+.nav-button {
+    -fx-background-color: rgba(255,255,255,0.96);
+    -fx-text-fill: #1b2f63;
+    -fx-font-weight: 800;
+    -fx-font-size: 14px;
+    -fx-background-radius: 18;
+    -fx-padding: 14 18 14 18;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover,
+.nav-button-active {
+    -fx-background-color: white;
+    -fx-border-color: #8da8ff;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+}
+
+.ghost-button {
+    -fx-background-color: rgba(255,255,255,0.16);
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-background-radius: 18;
+    -fx-padding: 14 18 14 18;
+    -fx-cursor: hand;
+}
+
+.profile-box {
+    -fx-background-color: rgba(255,255,255,0.14);
+    -fx-background-radius: 24;
+    -fx-padding: 14 16 14 16;
+}
+
+.profile-badge {
+    -fx-min-width: 50;
+    -fx-min-height: 50;
+    -fx-alignment: center;
+    -fx-background-color: white;
+    -fx-background-radius: 999;
+    -fx-text-fill: #1b2f63;
+    -fx-font-weight: 900;
+}
+
+.profile-name {
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+}
+
+.profile-subtitle {
+    -fx-text-fill: rgba(255,255,255,0.74);
+    -fx-font-size: 11px;
+}
+
+/* =========================
+   CARDS / LAYOUT
+========================= */
+
+.topbar,
+.glass-card,
+.soft-card {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-border-color: #d9e3f7;
+    -fx-border-width: 1;
+    -fx-padding: 22;
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.06), 8, 0.10, 0, 2);
+}
+
+.topbar {
+    -fx-background-color: linear-gradient(to right, #eef4ff, #e8f0ff);
+}
+
+.glass-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.13), 24, 0.20, 0, 8);
+}
+
+/* =========================
+   TEXT
+========================= */
+
+.page-title {
+    -fx-text-fill: #182b5b;
+    -fx-font-size: 30px;
+    -fx-font-weight: 900;
+}
+
+.card-title {
+    -fx-text-fill: #182b5b;
+    -fx-font-size: 17px;
+    -fx-font-weight: 800;
+}
+
+.muted-label {
+    -fx-text-fill: #7384ad;
+    -fx-font-size: 14px;
+}
+
+.micro-label {
+    -fx-text-fill: #7384ad;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.success-label {
+    -fx-text-fill: #2BB673;
+    -fx-font-weight: 800;
+}
+
+.warning-label {
+    -fx-text-fill: #F4A62A;
+    -fx-font-weight: 800;
+}
+
+.info-label {
+    -fx-text-fill: #4C7CF0;
+    -fx-font-weight: 800;
+}
+
+.danger-label,
+.error-label {
+    -fx-text-fill: #E85D75;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   DASHBOARD METRIC CARDS
+========================= */
+
+.metrics-grid {
+    -fx-pref-width: 1200;
+}
+
+/*
+   Card utama untuk:
+   - Saldo Total
+   - Pemasukan
+   - Pengeluaran
+   - Skor Finansial
+
+   Semua metric memakai class yang sama agar bentuknya seragam.
+*/
+.metric-card-modern {
+    -fx-min-height: 168;
+    -fx-pref-height: 168;
+    -fx-padding: 22 24 22 24;
+    -fx-spacing: 10;
+
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f7faff);
+    -fx-background-radius: 28;
+
+    -fx-border-radius: 28;
+    -fx-border-width: 1;
+    -fx-border-color: #d9e3f7;
+
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.08), 20, 0.16, 0, 6);
+}
+
+.metric-card-modern:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f2f6ff);
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.14), 26, 0.20, 0, 8);
+}
+
+.metric-title-modern {
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #5f76a8;
+}
+
+.metric-value-modern {
+    -fx-font-size: 30px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #182b5b;
+}
+
+.metric-note-modern {
+    -fx-font-size: 13px;
+    -fx-text-fill: #7384ad;
+    -fx-wrap-text: true;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.text-field,
+.password-field,
+.combo-box,
+.date-picker {
+    -fx-background-color: #f5f8ff;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: #dce4f7;
+    -fx-border-width: 1;
+    -fx-text-fill: #1b2f63;
+    -fx-prompt-text-fill: #8391b7;
+    -fx-padding: 10 12 10 12;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #4f7cff;
+    -fx-background-color: white;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #4f7cff, #7a5cff);
+    -fx-text-fill: white;
+    -fx-font-weight: 900;
+    -fx-background-radius: 20;
+    -fx-padding: 12 16 12 16;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-opacity: 0.95;
+}
+
+.secondary-button {
+    -fx-background-color: #eef3fb;
+    -fx-text-fill: #1b2f63;
+    -fx-font-weight: 800;
+    -fx-background-radius: 18;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #e3ecff;
+}
+
+.danger-button {
+    -fx-background-color: #ffe7ee;
+    -fx-text-fill: #E85D75;
+    -fx-font-weight: 800;
+    -fx-background-radius: 18;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #ffd8e3;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.danger-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #edf3ff;
+    -fx-background-radius: 18 18 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1b2f63;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #edf1fa transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f9fbff;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dfeaff;
+}
+
+.table-cell {
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: #1b2f63;
+}
+
+/* =========================
+   CHART
+========================= */
+
+.chart-plot-background {
+    -fx-background-color: #f8fbff;
+    -fx-background-radius: 24;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #ef6aa5;
+}
+
+.axis {
+    -fx-tick-label-fill: #6f7fa8;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: #dce4f7;
+}
+
+/* =========================
+   BUDGET
+========================= */
+
+.budget-item-box {
+    -fx-background-color: #f8faff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #dfe7f7;
+    -fx-padding: 10 12 10 12;
+}
+
+.budget-item-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #6076aa;
+}
+
+.budget-percent {
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #6076aa;
+}
+
+.budget-progress {
+    -fx-pref-height: 10;
+    -fx-min-height: 10;
+    -fx-max-height: 10;
+}
+
+.budget-progress > .track {
+    -fx-background-color: #e6ecf8;
+    -fx-background-radius: 999;
+}
+
+.budget-progress > .bar {
+    -fx-background-radius: 999;
+}
+
+.budget-progress-safe > .bar {
+    -fx-background-color: #2BB673;
+}
+
+.budget-progress-warning > .bar {
+    -fx-background-color: #F4A62A;
+}
+
+.budget-progress-danger > .bar {
+    -fx-background-color: #E85D75;
+}
+
+.budget-progress-info > .bar {
+    -fx-background-color: #4C7CF0;
+}
+
+/* =========================
+   CHIPS / PILLS / STATES
+========================= */
+
+.metric-chip {
+    -fx-background-color: #dce7ff;
+    -fx-text-fill: #4f7cff;
+    -fx-background-radius: 999;
+    -fx-padding: 6 12 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+}
+
+.empty-state {
+    -fx-background-color: #f6f8ff;
+    -fx-background-radius: 20;
+    -fx-border-color: #dce4f7;
+    -fx-border-radius: 20;
+    -fx-padding: 18 22 18 22;
+    -fx-text-fill: #7384ad;
+    -fx-font-weight: 800;
+}
+
+.snackbar-success {
+    -fx-background-color: #e7f9ef;
+    -fx-text-fill: #2BB673;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+    -fx-font-weight: 800;
+}
+
+.snackbar-error {
+    -fx-background-color: #ffe7ee;
+    -fx-text-fill: #E85D75;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+    -fx-font-weight: 800;
+}
+
+.insight-pill {
+    -fx-background-radius: 999;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.insight-pill-calm {
+    -fx-background-color: #e7f9ef;
+    -fx-text-fill: #2BB673;
+}
+
+.insight-pill-steady {
+    -fx-background-color: #fff4dd;
+    -fx-text-fill: #F4A62A;
+}
+
+.insight-pill-danger {
+    -fx-background-color: #ffe7ee;
+    -fx-text-fill: #E85D75;
+}
+
+.flow-pane,
+.tile-pane {
+    -fx-background-color: transparent;
+}
+
+/* =========================
+   LIGHT THEME DETAIL
+========================= */
+
+.theme-light .sidebar {
+    -fx-background-color: linear-gradient(to bottom, #214892, #3a70d5);
+}
+
+.theme-light .topbar {
+    -fx-background-color: linear-gradient(to right, #eef4ff, #e8f0ff);
+}
+
+.theme-light .metric-card-modern {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f7faff);
+    -fx-border-color: #d9e3f7;
+}
+
+.theme-light .metric-title-modern {
+    -fx-text-fill: #5f76a8;
+}
+
+.theme-light .metric-value-modern {
+    -fx-text-fill: #182b5b;
+}
+
+.theme-light .metric-note-modern {
+    -fx-text-fill: #7384ad;
+}
+
+/* =========================
+   AURORA THEME DETAIL
+========================= */
+
+.theme-aurora .sidebar {
+    -fx-background-color: linear-gradient(to bottom, #4f7cff, #8b5cff);
+}
+
+.theme-aurora .topbar,
+.theme-aurora .glass-card,
+.theme-aurora .soft-card,
+.theme-aurora .metric-card-modern,
+.theme-aurora .budget-item-box {
+    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,0.98), rgba(250,240,255,0.96));
+    -fx-border-color: #dccbff;
+}
+
+.theme-aurora .metric-card-modern:hover {
+    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,1), rgba(245,232,255,1));
+}
+
+.theme-aurora .metric-title-modern {
+    -fx-text-fill: #6b63b7;
+}
+
+.theme-aurora .metric-value-modern {
+    -fx-text-fill: #2f2f72;
+}
+
+.theme-aurora .metric-note-modern {
+    -fx-text-fill: #7f78aa;
+}
+
+.theme-aurora .nav-button-active,
+.theme-aurora .nav-button:hover {
+    -fx-border-color: #bd9cff;
+}
+
+.theme-aurora .primary-button {
+    -fx-background-color: linear-gradient(to right, #4f7cff, #ad5cff);
+}
+
+.theme-aurora .chart-plot-background {
+    -fx-background-color: #fbf7ff;
+}
+
+/* =========================
+   DARK THEME DETAIL
+========================= */
+
+.theme-dark .content-scroll,
+.theme-dark .content-scroll > .viewport,
+.theme-dark .page-shell,
+.theme-dark .main-root {
+    -fx-background-color: #101827;
+}
+
+.theme-dark .sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0f172a, #1f2937);
+}
+
+.theme-dark .nav-button {
+    -fx-background-color: #22304a;
+    -fx-text-fill: #f7faff;
+    -fx-border-color: #334155;
+    -fx-border-radius: 18;
+}
+
+.theme-dark .nav-button:hover,
+.theme-dark .nav-button-active {
+    -fx-background-color: #2b3b58;
+    -fx-border-color: #5b7cff;
+}
+
+.theme-dark .ghost-button {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-text-fill: #e5eefc;
+}
+
+.theme-dark .profile-box {
+    -fx-background-color: rgba(255,255,255,0.08);
+}
+
+.theme-dark .profile-badge {
+    -fx-background-color: #e5eefc;
+    -fx-text-fill: #0f172a;
+}
+
+.theme-dark .topbar,
+.theme-dark .glass-card,
+.theme-dark .soft-card,
+.theme-dark .metric-card-modern,
+.theme-dark .budget-item-box,
+.theme-dark .empty-state {
+    -fx-background-color: #1c2638;
+    -fx-border-color: #2e3b52;
+}
+
+.theme-dark .topbar {
+    -fx-background-color: linear-gradient(to right, #172236, #1d2a43);
+}
+
+.theme-dark .metric-card-modern {
+    -fx-background-color: #1c2638;
+    -fx-border-color: #2e3b52;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 22, 0.20, 0, 6);
+}
+
+.theme-dark .metric-card-modern:hover {
+    -fx-background-color: #22304a;
+}
+
+.theme-dark .page-title,
+.theme-dark .card-title,
+.theme-dark .metric-title-modern,
+.theme-dark .metric-value-modern,
+.theme-dark .budget-item-title,
+.theme-dark .profile-name,
+.theme-dark .table-view .column-header .label {
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .muted-label,
+.theme-dark .micro-label,
+.theme-dark .metric-note-modern,
+.theme-dark .profile-subtitle,
+.theme-dark .budget-percent {
+    -fx-text-fill: #aab7cf;
+}
+
+.theme-dark .text-field,
+.theme-dark .password-field,
+.theme-dark .combo-box,
+.theme-dark .date-picker {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-text-fill: #f7faff;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.theme-dark .text-field:focused,
+.theme-dark .password-field:focused,
+.theme-dark .combo-box:focused,
+.theme-dark .date-picker:focused {
+    -fx-border-color: #7a8cff;
+    -fx-background-color: #111c30;
+}
+
+.theme-dark .table-view .column-header-background {
+    -fx-background-color: #162135;
+}
+
+.theme-dark .table-row-cell,
+.theme-dark .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #e5eefc;
+}
+
+.theme-dark .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-cell {
+    -fx-text-fill: #e5eefc;
+}
+
+.theme-dark .chart-plot-background {
+    -fx-background-color: #0f172a;
+}
+
+.theme-dark .axis {
+    -fx-tick-label-fill: #aab7cf;
+}
+
+.theme-dark .axis-label {
+    -fx-text-fill: #aab7cf;
+}
+
+.theme-dark .chart-horizontal-grid-lines,
+.theme-dark .chart-vertical-grid-lines {
+    -fx-stroke: #2e3b52;
+}
+
+.theme-dark .budget-progress > .track {
+    -fx-background-color: #334155;
+}
+
+.theme-dark .secondary-button {
+    -fx-background-color: #22304a;
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .secondary-button:hover {
+    -fx-background-color: #2b3b58;
+}
+
+.theme-dark .danger-button {
+    -fx-background-color: #3b1f2a;
+    -fx-text-fill: #ff9aac;
+}
+
+.theme-dark .empty-state {
+    -fx-text-fill: #aab7cf;
+}
+
+/* === FIX: tabel dark mode agar header dan font terbaca jelas === */
+.theme-dark .table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #2e3b52;
+}
+
+.theme-dark .table-view .column-header-background,
+.theme-dark .table-view .column-header,
+.theme-dark .table-view .filler,
+.theme-dark .table-view .nested-column-header,
+.theme-dark .table-view .show-hide-columns-button {
+    -fx-background-color: #22304a;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .table-view .column-header .label {
+    -fx-text-fill: #f7faff;
+    -fx-font-weight: 900;
+}
+
+.theme-dark .table-view .table-row-cell,
+.theme-dark .table-view .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+    -fx-border-color: transparent transparent #2e3b52 transparent;
+}
+
+.theme-dark .table-view .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-view .table-cell {
+    -fx-text-fill: #e5eefc;
+}
+
+.theme-dark .table-view .scroll-bar:vertical,
+.theme-dark .table-view .scroll-bar:horizontal {
+    -fx-background-color: #101827;
+}
+
+.theme-dark .table-view .scroll-bar .thumb {
+    -fx-background-color: #3b4d6b;
+    -fx-background-radius: 999;
+}
+
+/* =========================================================
+   FINAL FIX - DARK MODE TABLE HEADER VISIBILITY
+   Header tabel sebelumnya masih ikut default JavaFX yang abu-abu.
+   Selector dibuat lebih spesifik dan diletakkan di bagian paling akhir
+   agar menang dari rule sebelumnya.
+========================================================= */
+.theme-dark .table-view,
+.theme-dark .table-view:focused {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: #0f172a;
+    -fx-table-cell-border-color: #2e3b52;
+    -fx-table-header-border-color: #334155;
+}
+
+.theme-dark .table-view .column-header-background {
+    -fx-background-color: #22304a;
+    -fx-background-radius: 14 14 0 0;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.theme-dark .table-view .column-header-background .nested-column-header,
+.theme-dark .table-view .column-header-background .filler,
+.theme-dark .table-view .column-header-background .show-hide-columns-button,
+.theme-dark .table-view .column-header,
+.theme-dark .table-view .filler {
+    -fx-background-color: #22304a;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .table-view .column-header .label {
+    -fx-text-fill: #f7faff;
+    -fx-font-weight: 900;
+    -fx-opacity: 1;
+}
+
+.theme-dark .table-view .table-row-cell,
+.theme-dark .table-view .table-row-cell:odd,
+.theme-dark .table-view .table-row-cell:even {
+    -fx-background-color: #0f172a;
+    -fx-border-color: transparent transparent #2e3b52 transparent;
+}
+
+.theme-dark .table-view .table-row-cell:hover {
+    -fx-background-color: #172236;
+}
+
+.theme-dark .table-view .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-view .table-cell {
+    -fx-text-fill: #e5eefc;
+    -fx-border-color: transparent #334155 transparent transparent;
+}
+
+/* =========================================================
+   FINAL FIX - DASHBOARD METRIC CARDS
+   Semua metric dashboard memakai satu class yang sama agar
+   Pemasukan, Pengeluaran, dan Skor Finansial menjadi kotak
+   seperti Saldo Total.
+========================================================= */
+.metric-card-modern {
+    -fx-min-height: 168;
+    -fx-pref-height: 168;
+    -fx-padding: 22 24 22 24;
+    -fx-spacing: 10;
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f7faff);
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-border-width: 1;
+    -fx-border-color: #d9e3f7;
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.08), 20, 0.16, 0, 6);
+}
+
+.metric-card-modern:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f2f6ff);
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.14), 26, 0.20, 0, 8);
+}
+
+.theme-dark .metric-card-modern {
+    -fx-background-color: #1c2638;
+    -fx-border-color: #2e3b52;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.22), 22, 0.20, 0, 6);
+}
+
+.theme-dark .metric-card-modern:hover {
+    -fx-background-color: #22304a;
+}
+
+.theme-aurora .metric-card-modern {
+    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,0.98), rgba(250,240,255,0.96));
+    -fx-border-color: #dccbff;
+}
+
+
+/* =========================================================
+   FINAL UI REQUEST PATCH
+   - Manajemen Kategori tidak lagi memakai kolom/field Ikon dan Warna HEX.
+   - Baris tabel dibuat lebih tinggi agar teks tidak terpotong.
+   - Header tabel light/dark dibuat lebih jelas.
+========================================================= */
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler,
+.table-view .nested-column-header,
+.table-view .show-hide-columns-button {
+    -fx-background-color: #eef3ff;
+    -fx-border-color: #d8e2f1;
+}
+
+.table-view .column-header-background {
+    -fx-background-radius: 18 18 0 0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 42;
+    -fx-min-height: 42;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #0f2b63;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-opacity: 1;
+}
+
+.table-view .table-row-cell,
+.table-view .table-row-cell:odd,
+.table-view .table-row-cell:even {
+    -fx-cell-size: 50px;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+}
+
+.table-view .table-cell {
+    -fx-padding: 14 16 14 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 14px;
+}
+
+
+.category-table .table-column {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.theme-dark .table-view .column-header-background,
+.theme-dark .table-view .column-header,
+.theme-dark .table-view .filler,
+.theme-dark .table-view .nested-column-header,
+.theme-dark .table-view .show-hide-columns-button {
+    -fx-background-color: #22304a;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .table-view .column-header .label {
+    -fx-text-fill: #f7faff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-opacity: 1;
+}
+
+.theme-dark .table-view .table-row-cell,
+.theme-dark .table-view .table-row-cell:odd,
+.theme-dark .table-view .table-row-cell:even {
+    -fx-background-color: #0f172a;
+    -fx-border-color: transparent transparent #2e3b52 transparent;
+    -fx-cell-size: 50px;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+}
+
+.theme-dark .table-view .table-row-cell:hover {
+    -fx-background-color: #172236;
+}
+
+.theme-dark .table-view .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-view .table-cell {
+    -fx-text-fill: #e5eefc;
+    -fx-border-color: transparent #334155 transparent transparent;
+}
+
+
+
+.table-view {
+    -fx-fixed-cell-size: 50;
+}
+
+.table-row-cell {
+    -fx-cell-size: 50;
+}
+
+.table-cell {
+    -fx-padding: 14 18 14 18;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 50;
+    -fx-min-height: 50;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: CENTER;
+}
+
+.transactions-table .table-row-cell {
+    -fx-cell-size: 50;
+}
+
+.transactions-table .table-cell {
+    -fx-padding: 14 18 14 18;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.transactions-table .column-header {
+    -fx-pref-height: 50;
+    -fx-min-height: 50;
+}
+
+.transactions-table .column-header .label {
+    -fx-alignment: CENTER;
+}
+
+
+.latest-transactions-table .table-row-cell {
+    -fx-cell-size: 50;
+}
+
+.latest-transactions-table .table-cell {
+    -fx-padding: 14 18 14 18;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.latest-transactions-table .column-header {
+    -fx-pref-height: 50;
+    -fx-min-height: 50;
+}
+
+.latest-transactions-table .column-header .label {
+    -fx-alignment: CENTER;
+}
+
+.latest-transactions-table .virtual-flow .clipped-container .sheet .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.latest-transactions-table .table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+/* =========================
+   TABLE HOVER - GLOBAL
+   berlaku untuk semua tema
+========================= */
+
+.table-row-cell:hover {
+    -fx-background-color: #eaf1ff;
+}
+
+.table-row-cell:hover .table-cell {
+    -fx-text-fill: #102a66;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dbe7ff;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #102a66;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - LIGHT
+========================= */
+
+.theme-light .table-row-cell:hover {
+    -fx-background-color: #eaf1ff;
+}
+
+.theme-light .table-row-cell:hover .table-cell {
+    -fx-text-fill: #102a66;
+}
+
+.theme-light .table-row-cell:selected {
+    -fx-background-color: #dbe7ff;
+}
+
+.theme-light .table-row-cell:selected .table-cell {
+    -fx-text-fill: #102a66;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - AURORA
+========================= */
+
+.theme-aurora .table-row-cell:hover {
+    -fx-background-color: #efe8ff;
+}
+
+.theme-aurora .table-row-cell:hover .table-cell {
+    -fx-text-fill: #33206f;
+}
+
+.theme-aurora .table-row-cell:selected {
+    -fx-background-color: #e2d6ff;
+}
+
+.theme-aurora .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2f1f69;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - DARK
+========================= */
+
+.theme-dark .table-row-cell:hover {
+    -fx-background-color: #22304a;
+}
+
+.theme-dark .table-row-cell:hover .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+}
+
+.table-row-cell {
+    -fx-cursor: hand;
+}
+
+/* =========================
+   TABLE HOVER - GLOBAL
+   berlaku untuk semua tema
+========================= */
+
+.table-row-cell:hover {
+    -fx-background-color: #eaf1ff;
+}
+
+.table-row-cell:hover .table-cell {
+    -fx-text-fill: #102a66;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #dbe7ff;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #102a66;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - LIGHT
+========================= */
+
+.theme-light .table-row-cell:hover {
+    -fx-background-color: #eaf1ff;
+}
+
+.theme-light .table-row-cell:hover .table-cell {
+    -fx-text-fill: #102a66;
+}
+
+.theme-light .table-row-cell:selected {
+    -fx-background-color: #dbe7ff;
+}
+
+.theme-light .table-row-cell:selected .table-cell {
+    -fx-text-fill: #102a66;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - AURORA
+========================= */
+
+.theme-aurora .table-row-cell:hover {
+    -fx-background-color: #efe8ff;
+}
+
+.theme-aurora .table-row-cell:hover .table-cell {
+    -fx-text-fill: #33206f;
+}
+
+.theme-aurora .table-row-cell:selected {
+    -fx-background-color: #e2d6ff;
+}
+
+.theme-aurora .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2f1f69;
+    -fx-font-weight: 800;
+}
+
+/* =========================
+   TABLE HOVER - DARK
+========================= */
+
+.theme-dark .table-row-cell:hover {
+    -fx-background-color: #22304a;
+}
+
+.theme-dark .table-row-cell:hover .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .table-row-cell:selected {
+    -fx-background-color: #263a5c;
+}
+
+.theme-dark .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+}
+
+.table-row-cell {
+    -fx-cursor: hand;
+}
+
+.nav-button {
+    -fx-background-color: rgba(255,255,255,0.96);
+    -fx-text-fill: #1b2f63;
+    -fx-font-weight: 800;
+    -fx-font-size: 14px;
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-padding: 14 18 14 18;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #eaf1ff;
+    -fx-border-color: #7a8cff;
+    -fx-effect: dropshadow(gaussian, rgba(79,124,255,0.35), 18, 0.25, 0, 4);
+}
+
+.nav-button-active {
+    -fx-background-color: white;
+    -fx-border-color: #4f7cff;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(79,124,255,0.40), 20, 0.28, 0, 5);
+}
+
+.theme-aurora .nav-button:hover {
+    -fx-background-color: #f1eaff;
+    -fx-border-color: #a78bfa;
+    -fx-effect: dropshadow(gaussian, rgba(167,139,250,0.40), 18, 0.25, 0, 4);
+}
+
+.theme-aurora .nav-button-active {
+    -fx-background-color: white;
+    -fx-border-color: #8b5cf6;
+    -fx-border-width: 2;
+}
+
+/* =========================
+   DARK MODE - COMBOBOX FIX
+========================= */
+
+.theme-dark .combo-box {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-text-fill: #f7faff;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.theme-dark .combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .combo-box .text {
+    -fx-fill: #f7faff;
+}
+
+.theme-dark .combo-box-base {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+}
+
+.theme-dark .combo-box-base .arrow {
+    -fx-background-color: #cbd5e1;
+}
+
+.theme-dark .combo-box-popup .list-view {
+    -fx-background-color: #111c30;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .combo-box-popup .list-view .list-cell {
+    -fx-background-color: #111c30;
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #22304a;
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #263a5c;
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .combo-box > .list-cell {
+    -fx-text-fill: #f7faff;
+}
+
+.table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:empty .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view {
+    -fx-fixed-cell-size: 50;
+}
+
+.table-row-cell {
+    -fx-cell-size: 50;
+}
+
+.table-cell {
+    -fx-padding: 14 18 14 18;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .column-header {
+    -fx-pref-height: 50;
+    -fx-min-height: 50;
+}
+
+/* =========================================================
+   FINAL FIX - DATEPICKER SAME STYLE FOR LIGHT / AURORA / DARK
+   Membuat tombol kalender menyatu dengan input di semua tema
+========================================================= */
+
+/* ---------- BASE DATEPICKER ---------- */
+
+.date-picker {
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+.date-picker .text-field {
+    -fx-background-radius: 18 0 0 18;
+    -fx-border-color: transparent;
+    -fx-padding: 10 12 10 14;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 18 18 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0 14 0 10;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: rgba(79,124,255,0.10);
+}
+
+.date-picker .arrow {
+    -fx-background-color: #5f76a8;
+}
+
+/* ---------- LIGHT DATEPICKER ---------- */
+
+.theme-light .date-picker {
+    -fx-background-color: #f5f8ff;
+    -fx-border-color: #dce4f7;
+}
+
+.theme-light .date-picker:focused {
+    -fx-border-color: #4f7cff;
+    -fx-background-color: white;
+}
+
+.theme-light .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1b2f63;
+    -fx-prompt-text-fill: #8391b7;
+}
+
+.theme-light .date-picker .arrow {
+    -fx-background-color: #5f76a8;
+}
+
+/* ---------- AURORA DATEPICKER ---------- */
+
+.theme-aurora .date-picker {
+    -fx-background-color: rgba(245,248,255,0.96);
+    -fx-border-color: #dccbff;
+}
+
+.theme-aurora .date-picker:focused {
+    -fx-border-color: #8b5cf6;
+    -fx-background-color: white;
+}
+
+.theme-aurora .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2f2f72;
+    -fx-prompt-text-fill: #8b80b8;
+}
+
+.theme-aurora .date-picker .arrow {
+    -fx-background-color: #6b63b7;
+}
+
+/* ---------- DARK DATEPICKER ---------- */
+
+.theme-dark .date-picker {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .date-picker:focused {
+    -fx-border-color: #7a8cff;
+    -fx-background-color: #111c30;
+}
+
+.theme-dark .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f7faff;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.theme-dark .date-picker .arrow-button:hover {
+    -fx-background-color: rgba(255,255,255,0.08);
+}
+
+.theme-dark .date-picker .arrow {
+    -fx-background-color: #cbd5e1;
+}
+
+/* =========================================================
+   FINAL PATCH - AUTO HEIGHT TABLES
+   Tinggi tabel diatur dari controller supaya baris kosong tidak panjang.
+========================================================= */
+.category-table,
+.transactions-table,
+.latest-transactions-table {
+    -fx-fixed-cell-size: 50;
+}
+
+.table-row-cell:empty,
+.table-row-cell:empty:odd,
+.table-row-cell:empty:even {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:empty .table-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* =========================================================
+   REPORT PAGE
+   Halaman laporan bulanan: ringkasan, chart, rekap kategori,
+   dan detail transaksi periode.
+========================================================= */
+.report-status-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #182b5b;
+}
+
+.report-value-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1b2f63;
+}
+
+.report-table {
+    -fx-fixed-cell-size: 50;
+}
+
+.report-chart .default-color0.chart-bar {
+    -fx-bar-fill: #2BB673;
+}
+
+.report-chart .default-color1.chart-bar {
+    -fx-bar-fill: #E85D75;
+}
+
+.theme-aurora .report-status-label {
+    -fx-text-fill: #2f2f72;
+}
+
+.theme-aurora .report-value-label {
+    -fx-text-fill: #33206f;
+}
+
+.theme-dark .report-status-label,
+.theme-dark .report-value-label {
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .report-chart .default-color0.chart-bar {
+    -fx-bar-fill: #34d399;
+}
+
+.theme-dark .report-chart .default-color1.chart-bar {
+    -fx-bar-fill: #fb7185;
+}
+
+/* =========================================================
+   FINAL PATCH - REPORT PAGE SMOOTH SCROLL
+   Export CSV dihapus dari FXML/controller. Halaman laporan
+   dibuat lebih ringan: card khusus laporan tidak memakai
+   drop shadow besar, chart lebih pendek, dan tabel dibatasi
+   tinggi visualnya agar ScrollPane tidak terlalu berat.
+========================================================= */
+.report-card {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-border-color: #d9e3f7;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.05), 8, 0.10, 0, 2);
+}
+
+.report-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.07), 10, 0.12, 0, 2);
+}
+
+.report-metric-card {
+    -fx-min-height: 138;
+    -fx-pref-height: 138;
+    -fx-padding: 18 20 18 20;
+    -fx-spacing: 8;
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f7faff);
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-border-width: 1;
+    -fx-border-color: #d9e3f7;
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.05), 8, 0.10, 0, 2);
+}
+
+.report-metric-card .metric-title-modern {
+    -fx-font-size: 15px;
+}
+
+.report-metric-card .metric-value-modern {
+    -fx-font-size: 22px;
+}
+
+.report-metric-card .metric-note-modern {
+    -fx-font-size: 12px;
+}
+
+.report-status-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #182b5b;
+}
+
+.report-value-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1b2f63;
+}
+
+.report-table {
+    -fx-fixed-cell-size: 50;
+    -fx-effect: null;
+}
+
+.report-chart {
+    -fx-effect: null;
+}
+
+.report-chart .chart-plot-background {
+    -fx-background-radius: 18;
+}
+
+.report-chart .default-color0.chart-bar {
+    -fx-bar-fill: #2BB673;
+}
+
+.report-chart .default-color1.chart-bar {
+    -fx-bar-fill: #E85D75;
+}
+
+.theme-aurora .report-card,
+.theme-aurora .report-metric-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,0.98), rgba(250,240,255,0.96));
+    -fx-border-color: #dccbff;
+}
+
+.theme-aurora .report-status-label {
+    -fx-text-fill: #2f2f72;
+}
+
+.theme-aurora .report-value-label {
+    -fx-text-fill: #33206f;
+}
+
+.theme-dark .report-card,
+.theme-dark .report-metric-card {
+    -fx-background-color: #1c2638;
+    -fx-border-color: #2e3b52;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0.12, 0, 2);
+}
+
+.theme-dark .report-status-label,
+.theme-dark .report-value-label {
+    -fx-text-fill: #f7faff;
+}
+
+.theme-dark .report-chart .default-color0.chart-bar {
+    -fx-bar-fill: #34d399;
+}
+
+.theme-dark .report-chart .default-color1.chart-bar {
+    -fx-bar-fill: #fb7185;
+}
+
+/* =========================================================
+   FINAL REPORT SMOOTH PATCH
+   Export CSV dihapus. Halaman laporan dibuat lebih pendek dan
+   tabel memakai virtual scroll internal agar scroll halaman tidak patah-patah.
+========================================================= */
+.report-page-shell {
+    -fx-spacing: 18;
+}
+
+.report-card {
+    -fx-background-color: rgba(255,255,255,0.98);
+    -fx-background-radius: 28;
+    -fx-border-radius: 28;
+    -fx-border-color: #d9e3f7;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.055), 10, 0.10, 0, 3);
+}
+
+.report-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(31,42,68,0.075), 12, 0.12, 0, 3);
+}
+
+.report-table {
+    -fx-fixed-cell-size: 46;
+    -fx-background-color: transparent;
+}
+
+.report-table .table-row-cell,
+.report-table .table-row-cell:odd,
+.report-table .table-row-cell:even {
+    -fx-cell-size: 46px;
+    -fx-min-height: 46px;
+    -fx-pref-height: 46px;
+}
+
+.report-table .table-cell {
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER_LEFT;
+}
+
+
+.theme-aurora .report-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(255,255,255,0.98), rgba(250,240,255,0.96));
+    -fx-border-color: #dccbff;
+    -fx-effect: dropshadow(gaussian, rgba(108,92,231,0.065), 10, 0.12, 0, 3);
+}
+
+.theme-dark .report-card {
+    -fx-background-color: #1c2638;
+    -fx-border-color: #2e3b52;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 10, 0.10, 0, 3);
+}
+
+.theme-dark .report-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 12, 0.12, 0, 3);
+}
+
+/* =========================================================
+   PROFILE PHOTO - SETTINGS + SIDEBAR
+========================================================= */
+.profile-badge-wrapper,
+.settings-photo-wrapper {
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-border-color: rgba(255,255,255,0.45);
+    -fx-border-width: 1;
+    -fx-alignment: center;
+}
+
+.settings-photo-wrapper {
+    -fx-background-color: #eef3ff;
+    -fx-border-color: #d8e2f1;
+}
+
+.settings-photo-initials {
+    -fx-text-fill: #1b2f63;
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+}
+
+.profile-badge-wrapper .profile-badge {
+    -fx-min-width: 50;
+    -fx-min-height: 50;
+    -fx-background-color: transparent;
+}
+
+.theme-dark .settings-photo-wrapper {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+}
+
+.theme-dark .settings-photo-initials {
+    -fx-text-fill: #f7faff;
+}
+
+.theme-aurora .settings-photo-wrapper {
+    -fx-background-color: rgba(250,240,255,0.96);
+    -fx-border-color: #dccbff;
+}

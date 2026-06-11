@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="root" spacing="18" styleClass="page-shell" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.SettingsController">
+    <children>
+        <Label styleClass="page-title" text="Pengaturan" />
+        <HBox spacing="18">
+            <children>
+                <VBox prefWidth="500" spacing="14" styleClass="glass-card">
+                    <children>
+                        <Label styleClass="card-title" text="Profil" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="16">
+                            <children>
+                                <StackPane minHeight="96" minWidth="96" prefHeight="96" prefWidth="96" styleClass="settings-photo-wrapper">
+                                    <children>
+                                        <Label fx:id="profileImageInitialsLabel" styleClass="settings-photo-initials" text="FT" />
+                                        <ImageView fx:id="profileImageView" fitHeight="96" fitWidth="96" managed="false" preserveRatio="false" smooth="true" visible="false" />
+                                    </children>
+                                </StackPane>
+                                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="micro-label" text="Foto Profil" />
+                                        <Label styleClass="muted-label" text="Tambahkan atau ganti foto profil." wrapText="true" />
+                                        <HBox spacing="10">
+                                            <children>
+                                                <Button onAction="#chooseProfilePhoto" styleClass="secondary-button" text="Pilih Foto" />
+                                                <Button onAction="#removeProfilePhoto" styleClass="danger-button" text="Hapus Foto" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <TextField fx:id="fullNameField" promptText="Nama lengkap" />
+                        <TextField fx:id="usernameField" promptText="Username" />
+                        <TextField fx:id="emailField" promptText="Email" />
+
+                        <Label styleClass="micro-label" text="Ganti PIN" />
+                        <PasswordField fx:id="oldPinField" promptText="PIN lama" />
+                        <PasswordField fx:id="newPinField" promptText="PIN baru 4 digit" />
+                        <PasswordField fx:id="confirmNewPinField" promptText="Konfirmasi PIN baru" />
+                        <Button onAction="#saveProfile" styleClass="primary-button" text="Simpan Profil" />
+                    </children>
+                </VBox>
+                <VBox prefWidth="360" spacing="14" styleClass="glass-card">
+                    <children>
+                        <Label styleClass="card-title" text="Tema" />
+                        <ComboBox fx:id="themeComboBox" maxWidth="1.7976931348623157E308" />
+                        <Button onAction="#saveTheme" styleClass="secondary-button" text="Simpan Tema" />
+                        <Label fx:id="feedbackLabel" styleClass="muted-label" wrapText="true" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

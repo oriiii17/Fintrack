@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="18" styleClass="page-shell" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.TransactionsController">
+    <children>
+        <Label styleClass="page-title" text="Buku Kas / Transaksi" />
+
+        <HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="18" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox maxHeight="-Infinity" prefWidth="420" spacing="14" styleClass="glass-card">
+                    <children>
+                        <Label styleClass="card-title" text="Tambah / Edit Transaksi" />
+                        <ComboBox fx:id="typeComboBox" maxWidth="1.7976931348623157E308" promptText="Jenis transaksi" />
+                        <ComboBox fx:id="categoryComboBox" maxWidth="1.7976931348623157E308" promptText="Kategori" />
+                        <TextField fx:id="amountField" maxWidth="1.7976931348623157E308" promptText="Nominal" />
+                        <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" />
+                        <TextField fx:id="noteField" maxWidth="1.7976931348623157E308" promptText="Catatan" />
+
+                        <HBox spacing="10">
+                            <children>
+                                <Button fx:id="saveButton" onAction="#handleSave" styleClass="primary-button" text="Tambah Transaksi" />
+                                <Button fx:id="deleteButton" disable="true" onAction="#handleDelete" styleClass="danger-button" text="Hapus" />
+                                <Button fx:id="clearButton" onAction="#clearForm" styleClass="secondary-button" text="Bersihkan" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="12" styleClass="glass-card" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="card-title" text="Daftar Transaksi" />
+                        <TextField fx:id="searchField" maxWidth="1.7976931348623157E308" onAction="#applyFilter" promptText="Cari catatan atau kategori" />
+
+                        <HBox spacing="10">
+                            <children>
+                                <ComboBox fx:id="filterTypeComboBox" maxWidth="1.7976931348623157E308" promptText="Filter jenis" HBox.hgrow="ALWAYS" />
+                                <ComboBox fx:id="filterCategoryComboBox" maxWidth="1.7976931348623157E308" promptText="Filter kategori" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="10">
+                            <children>
+                                <DatePicker fx:id="filterFromDatePicker" maxWidth="1.7976931348623157E308" promptText="Dari tanggal" HBox.hgrow="ALWAYS" />
+                                <DatePicker fx:id="filterToDatePicker" maxWidth="1.7976931348623157E308" promptText="Sampai tanggal" HBox.hgrow="ALWAYS" />
+                                <Button onAction="#applyFilter" styleClass="secondary-button" text="Terapkan" />
+                                <Button onAction="#clearFilter" styleClass="danger-button" text="Reset" />
+                            </children>
+                        </HBox>
+
+                        <TableView fx:id="transactionsTable" fixedCellSize="50" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" styleClass="transactions-table" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="dateColumn" prefWidth="130" text="Tanggal" />
+                                <TableColumn fx:id="typeColumn" prefWidth="130" text="Jenis" />
+                                <TableColumn fx:id="categoryColumn" prefWidth="160" text="Kategori" />
+                                <TableColumn fx:id="noteColumn" prefWidth="320" text="Catatan" />
+                                <TableColumn fx:id="amountColumn" prefWidth="180" text="Nominal" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>

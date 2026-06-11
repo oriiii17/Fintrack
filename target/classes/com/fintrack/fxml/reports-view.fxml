@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="content-scroll" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.ReportsController">
+    <content>
+        <VBox maxWidth="1.7976931348623157E308" spacing="22" styleClass="page-shell">
+            <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label styleClass="page-title" text="Laporan Keuangan" />
+                    <Label styleClass="muted-label" text="Rekap pemasukan, pengeluaran, kategori, dan transaksi berdasarkan periode bulanan." wrapText="true" />
+                </VBox>
+                <ComboBox fx:id="reportMonthComboBox" prefWidth="110" promptText="Bulan" />
+                <TextField fx:id="reportYearField" prefWidth="110" promptText="Tahun" />
+                <Button fx:id="generateButton" onAction="#generateReport" styleClass="primary-button" text="Tampilkan" />
+            </HBox>
+
+            <GridPane hgap="16" styleClass="metrics-grid" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                </columnConstraints>
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="0">
+                    <Label styleClass="metric-title-modern" text="Periode" />
+                    <Label fx:id="periodLabel" styleClass="metric-value-modern" text="-" />
+                </VBox>
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="1">
+                    <Label styleClass="metric-title-modern" text="Total Pemasukan" />
+                    <Label fx:id="totalIncomeLabel" styleClass="metric-value-modern" text="Rp0,00" />
+                </VBox>
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="2">
+                    <Label styleClass="metric-title-modern" text="Total Pengeluaran" />
+                    <Label fx:id="totalExpenseLabel" styleClass="metric-value-modern" text="Rp0,00" />
+                </VBox>
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="3">
+                    <Label styleClass="metric-title-modern" text="Saldo Bersih" />
+                    <Label fx:id="netBalanceLabel" styleClass="metric-value-modern" text="Rp0,00" />
+                </VBox>
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <HBox spacing="18">
+                <VBox spacing="12" styleClass="glass-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="card-title" text="Grafik Harian Pemasukan vs Pengeluaran" />
+                    <BarChart fx:id="reportChart" animated="false" legendVisible="true" prefHeight="310" styleClass="report-chart">
+                        <xAxis>
+                            <CategoryAxis />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+                <VBox maxHeight="-Infinity" prefWidth="360" spacing="12" styleClass="glass-card">
+                    <Label styleClass="card-title" text="Status Laporan" />
+                    <Label fx:id="reportStatusLabel" styleClass="report-status-label" text="-" wrapText="true" />
+                    <Label styleClass="micro-label" text="Jumlah transaksi" />
+                    <Label fx:id="transactionCountLabel" styleClass="report-value-label" text="0 transaksi" />
+                    <Label styleClass="micro-label" text="Rata-rata pengeluaran harian" />
+                    <Label fx:id="avgDailyExpenseLabel" styleClass="report-value-label" text="Rp0,00" />
+                    <Label styleClass="micro-label" text="Kategori pengeluaran terbesar" />
+                    <Label fx:id="largestExpenseCategoryLabel" styleClass="report-value-label" text="-" wrapText="true" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="12" styleClass="glass-card">
+                <Label styleClass="card-title" text="Rekap Kategori" />
+                <TableView fx:id="categorySummaryTable" fixedCellSize="50" styleClass="report-table">
+                    <columns>
+                        <TableColumn fx:id="reportCategoryColumn" prefWidth="280" text="Kategori" />
+                        <TableColumn fx:id="reportTypeColumn" prefWidth="160" text="Jenis" />
+                        <TableColumn fx:id="reportTotalColumn" prefWidth="220" text="Total" />
+                        <TableColumn fx:id="reportPercentColumn" prefWidth="130" text="Persentase" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="12" styleClass="glass-card">
+                <Label styleClass="card-title" text="Detail Transaksi Periode" />
+                <TableView fx:id="reportTransactionsTable" fixedCellSize="50" styleClass="report-table">
+                    <columns>
+                        <TableColumn fx:id="reportDateColumn" prefWidth="150" text="Tanggal" />
+                        <TableColumn fx:id="reportTransactionTypeColumn" prefWidth="150" text="Jenis" />
+                        <TableColumn fx:id="reportTransactionCategoryColumn" prefWidth="220" text="Kategori" />
+                        <TableColumn fx:id="reportNoteColumn" prefWidth="420" text="Catatan" />
+                        <TableColumn fx:id="reportAmountColumn" prefWidth="220" text="Nominal" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

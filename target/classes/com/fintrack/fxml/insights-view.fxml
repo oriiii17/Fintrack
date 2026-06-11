@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="18" styleClass="page-shell" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.InsightsController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <children>
+                <Label text="Insight Keuangan" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="generateButton" text="Generate Insight" onAction="#generateInsights" styleClass="primary-button"/>
+            </children>
+        </HBox>
+        <VBox fx:id="insightsContainer" spacing="14" VBox.vgrow="ALWAYS"/>
+    </children>
+</VBox>

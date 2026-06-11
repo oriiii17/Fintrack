@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="content-scroll" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fintrack.controller.DashboardController">
+
+    <content>
+        <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="22" styleClass="page-shell">
+
+            <!-- TOP BAR -->
+            <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label styleClass="page-title" text="Dashboard FinTrack" />
+                    <Label fx:id="activeDateLabel" styleClass="muted-label" />
+                </VBox>
+
+                <Button onAction="#refresh" styleClass="secondary-button" text="Refresh" />
+            </HBox>
+
+            <!-- METRIC CARDS -->
+            <GridPane hgap="16" styleClass="metrics-grid" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                    <ColumnConstraints percentWidth="25" />
+                </columnConstraints>
+
+                <!-- SALDO TOTAL -->
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="0">
+                    <Label styleClass="metric-title-modern" text="Saldo Total" />
+
+                    <Label fx:id="saldoLabel" styleClass="metric-value-modern" text="Rp0,00" />
+                </VBox>
+
+                <!-- PEMASUKAN -->
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="1">
+                    <Label styleClass="metric-title-modern" text="Pemasukan" />
+
+                    <Label fx:id="pemasukanLabel" styleClass="metric-value-modern" text="Rp0,00" />
+
+                    <Label styleClass="metric-note-modern" text="Total pemasukan" />
+                </VBox>
+
+                <!-- PENGELUARAN -->
+                <VBox styleClass="metric-card-modern" GridPane.columnIndex="2">
+                    <Label styleClass="metric-title-modern" text="Pengeluaran" />
+
+                    <Label fx:id="pengeluaranLabel" styleClass="metric-value-modern" text="Rp0,00" />
+
+                    <Label styleClass="metric-note-modern" text="Total pengeluaran" />
+                </VBox>
+
+                <!-- SKOR FINANSIAL -->
+                <VBox prefHeight="53.0" prefWidth="196.0" styleClass="metric-card-modern" GridPane.columnIndex="3">
+                    <Label styleClass="metric-title-modern" text="Skor Finansial" />
+
+                    <Label fx:id="scoreLabel" styleClass="metric-value-modern" text="0 / 100" />
+                </VBox>
+            <rowConstraints>
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <!-- CHART + BUDGET -->
+            <HBox spacing="18">
+
+                <VBox spacing="12" styleClass="glass-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="card-title" text="Pengeluaran 7 Hari Terakhir" />
+
+                    <BarChart fx:id="expenseChart" animated="false" legendVisible="false" prefHeight="280">
+                        <xAxis>
+                            <CategoryAxis />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis />
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox prefWidth="340" spacing="12" styleClass="glass-card">
+                    <Label styleClass="card-title" text="Anggaran Bulan Ini" />
+
+                    <VBox fx:id="budgetContainer" spacing="10" />
+                </VBox>
+
+            </HBox>
+
+            <!-- LATEST TRANSACTIONS -->
+            <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="12" styleClass="glass-card" VBox.vgrow="ALWAYS">
+
+                <Label styleClass="card-title" text="Transaksi Terbaru" />
+
+                <TableView fx:id="latestTable" fixedCellSize="50" maxHeight="1.7976931348623157E308" styleClass="latest-transactions-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="latestDateColumn" prefWidth="160" text="Tanggal" />
+
+                        <TableColumn fx:id="latestCategoryColumn" prefWidth="220" text="Kategori" />
+
+                        <TableColumn fx:id="latestNoteColumn" prefWidth="520" text="Catatan" />
+
+                        <TableColumn fx:id="latestAmountColumn" prefWidth="220" text="Nominal" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
